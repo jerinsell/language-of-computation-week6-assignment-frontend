@@ -1,8 +1,17 @@
 # Week 6 Assignment: Library Frontend
 
-The React + Vite frontend for our team's library app. It talks to the
+This is my Module 6 assignment for MSAI-5523: the React + Vite frontend for our team's library app. It talks to the
 [books API backend](https://github.com/yuexinghu02/language-of-computation-week6-assignment-backend)
 over HTTP.
+
+**Team:** John Hu (backend), Harlin Hickerson (frontend) and Jeremy Insell (frontend).
+
+**Who built what:**
+- **Books, Members and Loans screens:** built by Harlin Hickerson. This repository starts from his
+  [frontend repository](https://github.com/hhickerson-design/language-of-computation-week6-assignment-frontend)
+  (commit `cbf9ed9`), copied unchanged as the first commit.
+- **Genres and themes, Series, the star breakdown and Similar books:** built by me (with Claude), for the
+  features John added to the backend in version 2.1.
 
 ## Running it
 
