@@ -1,0 +1,159 @@
+/* The backend 2.1 parts of the book panel: series, genre/theme pills, star chart, similar books. */
+
+.series-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  margin: 0.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+
+.chip-row-label {
+  min-width: 4.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+button.chip,
+.chip {
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+button.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button.chip.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.chip .count {
+  margin-left: 0.35rem;
+  opacity: 0.65;
+  font-size: 0.75rem;
+}
+
+.detail-section {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.detail-section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+/* Star chart */
+.star-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  list-style: none;
+}
+
+.star-chart li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.star-label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.star-bar {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: rgb(127 127 127 / 0.15);
+  overflow: hidden;
+}
+
+.star-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #d69728;
+}
+
+.star-share {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Similar books */
+.similar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.similar-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.similar-item:hover,
+.similar-item:focus-visible {
+  border-color: var(--accent);
+}
+
+.similar-item .cover {
+  width: 44px;
+}
+
+.similar-item .cover.placeholder {
+  font-size: 1.1rem;
+}
+
+.similar-title,
+.similar-why {
+  display: block;
+}
+
+.similar-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.similar-why {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
