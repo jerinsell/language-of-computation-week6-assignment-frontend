@@ -168,7 +168,12 @@ export default function BooksPage() {
       )}
 
       {selectedId != null && (
-        <BookDetail key={selectedId} id={selectedId} onClose={() => setSelectedId(null)} />
+        <BookDetail
+          key={selectedId}
+          id={selectedId}
+          onClose={() => setSelectedId(null)}
+          onOpenBook={setSelectedId}
+        />
       )}
     </section>
   )

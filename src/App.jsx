@@ -2,17 +2,22 @@ import { useEffect, useState } from 'react'
 import BooksPage from './books/BooksPage.jsx'
 import MembersPage from './members/MembersPage.jsx'
 import LoansPage from './loans/LoansPage.jsx'
+import GenresPage from './genres/GenresPage.jsx'
+import SeriesPage from './series/SeriesPage.jsx'
 
 // Each screen has its own address after the "#", e.g. http://localhost:5173/#members.
 // That keeps the browser's Back button and refresh working without a routing library.
+// Anything after a "/" belongs to the screen itself, e.g. #series/2 (see useHashParam.js).
 const PAGES = [
   { id: 'books', label: 'Books', Component: BooksPage },
+  { id: 'genres', label: 'Genres', Component: GenresPage },
+  { id: 'series', label: 'Series', Component: SeriesPage },
   { id: 'members', label: 'Members', Component: MembersPage },
   { id: 'loans', label: 'Loans', Component: LoansPage },
 ]
 
 function currentPageId() {
-  const id = window.location.hash.slice(1)
+  const id = window.location.hash.slice(1).split('/')[0]
   return PAGES.some((p) => p.id === id) ? id : PAGES[0].id
 }
 
@@ -21,8 +26,11 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setPageId(currentPageId())
-      window.scrollTo(0, 0)
+      const next = currentPageId()
+      setPageId((previous) => {
+        if (previous !== next) window.scrollTo(0, 0) // only when the screen itself changes
+        return next
+      })
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)

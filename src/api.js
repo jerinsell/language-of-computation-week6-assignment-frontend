@@ -32,10 +32,13 @@ async function request(path, options = {}) {
 }
 
 // Builds "?a=1&b=2", leaving out empty filters so the backend uses its defaults.
+// An array repeats the parameter: { tag: ['fantasy', 'dragons'] } -> "?tag=fantasy&tag=dragons".
 function queryString(params = {}) {
   const query = new URLSearchParams()
+  const isSet = (value) => value !== '' && value !== null && value !== undefined
   for (const [key, value] of Object.entries(params)) {
-    if (value !== '' && value !== null && value !== undefined) query.set(key, value)
+    if (Array.isArray(value)) value.filter(isSet).forEach((v) => query.append(key, v))
+    else if (isSet(value)) query.set(key, value)
   }
   return `?${query}`
 }
@@ -50,6 +53,25 @@ export const listBooks = (params) => request(`/books${queryString(params)}`)
 
 // GET /books/{id}
 export const getBook = (id) => request(`/books/${id}`)
+
+// GET /books/{id}/similar — a list of books, each with score, shared (genres/themes in common) and same_author.
+export const similarBooks = (id, limit = 6) => request(`/books/${id}/similar?limit=${limit}`)
+
+// GET /books/{id}/next-in-series — the next book, or null when there isn't one (the backend answers 404).
+export const nextInSeries = (id) => request(`/books/${id}/next-in-series`).catch(() => null)
+
+// ----- Genres and themes (backend 2.1) -----
+
+// GET /tags — a list (not a page) of { slug, name, kind, book_count }, most books first.
+export const listTags = (kind) => request(`/tags${queryString({ kind })}`)
+
+// ----- Series (backend 2.1) -----
+
+// GET /series — returns { total, limit, offset, items: [{ id, name, book_count }] }.
+export const listSeries = (params) => request(`/series${queryString(params)}`)
+
+// GET /series/{id} — the series with its books in reading order.
+export const getSeries = (id) => request(`/series/${id}`)
 
 // ----- Members -----
 

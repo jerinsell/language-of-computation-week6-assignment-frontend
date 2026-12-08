@@ -33,8 +33,11 @@ The frontend calls `http://localhost:8000` by default. To use another address, c
 | Path | What it is |
 | --- | --- |
 | `src/api.js` | Every call to the backend, plus turning its error replies into readable messages |
-| `src/App.jsx` | The page frame: header and the Books / Members / Loans tabs (`#books`, `#members`, `#loans`) |
-| `src/books/` | Books: search and filters (including on the shelf / on loan), paged results, and a detail panel |
+| `src/App.jsx` | The page frame: header and the Books / Genres / Series / Members / Loans tabs (`#books`, `#genres`, `#series`, `#members`, `#loans`) |
+| `src/books/` | Books: search and filters (including on the shelf / on loan), paged results, and a detail panel. The panel also shows the book's series with "Next in the series", its genres and themes, a 1 to 5 star chart (`StarBreakdown.jsx`), and "If you liked this, try…" (`SimilarBooks.jsx`) |
+| `src/genres/` | Genres (`#genres`): pick genres and themes (a book must match every pick), sort by highest rated, most rated, or "Love it or hate it" |
+| `src/series/` | Series (`#series`): search the series, and see one in reading order with what's on the shelf (`#series/2` is Harry Potter) |
+| `src/useHashParam.js` | Links within a screen, like `#genres/fantasy,dragons` or `#series/2`, so Back and refresh work |
 | `src/members/` | Members: search, add, edit, delete, and each member's loans |
 | `src/loans/` | Loans: filter by status (out, overdue, returned), lend a book, renew, return, delete |
 | `src/components/` | Pieces every screen shares: page buttons and the pop-up window |
